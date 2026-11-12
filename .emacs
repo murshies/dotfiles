@@ -616,6 +616,7 @@ be applied to each major mode in a smarter way."
 
 (setq modes-for-linum-and-hl-line
       '(asm-mode-hook
+        bat-mode-hook
         c++-mode-hook
         c-mode-hook
         conf-mode-hook
