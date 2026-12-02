@@ -795,8 +795,10 @@ default behavior."
    --smart-case --no-heading --with-filename --line-number --search-zip --hidden"
               consult-project-function 'consult-no-remote-project-function)
         (projectile-mode)
-        (setq projectile-track-known-projects-automatically nil)
-        (setq magit-diff-refine-hunk 'all)
+        (setq projectile-track-known-projects-automatically nil
+              projectile-enable-caching t)
+        (setq magit-diff-refine-hunk 'all
+              magit-log-margin '(t "%Y-%m-%d %H:%M:%S " magit-log-margin-width t 18))
         (projectile-load-known-projects)
         (define-key my-minor-mode-map (kbd "C-c h") (determine-projectile-search-program))
         (define-key my-minor-mode-map (kbd "C-x b") 'consult-buffer)
@@ -954,7 +956,13 @@ default behavior."
       (let ((predicate
              (lambda (buffer) (memq (cdr buffer) buffers))))
         (switch-to-buffer (read-buffer "Switch to vterm buffer: " nil t predicate)))))
-  (define-key my-minor-mode-map (kbd "C-x v") 'vterm-switch-to-buffer))
+  (define-key my-minor-mode-map (kbd "C-x v") 'vterm-switch-to-buffer)
+  (defun vterm-resize ()
+    (interactive)
+    (vterm--window-adjust-process-window-size
+     vterm--process
+     (list (selected-windows))))
+  (define-key vterm-mode-map (kbd "C-c C-r") 'vterm-resize))
 
 (when (and (load-vterm)
            (file-exists-p (or (getenv "KUBECONFIG") "~/.kube/config"))
